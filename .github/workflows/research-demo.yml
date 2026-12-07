@@ -1,0 +1,23 @@
+name: Research example
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m py_compile examples/inspect_training_data.py
+      - run: python examples/inspect_training_data.py --output demo-output/data-summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: research-demo
+          path: demo-output/
