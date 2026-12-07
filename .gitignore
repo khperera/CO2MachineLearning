@@ -1,0 +1,9 @@
+
+
+# Python and local research runtime
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+/demo-output*/
+.DS_Store
